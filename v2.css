@@ -158,3 +158,8 @@ footer{padding:36px var(--g) 44px;display:grid;gap:14px;justify-items:center;bor
 #lead{text-align:right}
 #lead.sent .lead-head>div,#lead.sent>.lead-intro{display:none}
 #lead.sent .lead-head{justify-content:flex-end}
+/* hero on phones: "כל המתאמנים שלך." always stays on one line */
+@media (max-width:480px){#hero h1{font-size:min(40px,10vw)}#hero .label{margin-top:8px}}
+.about{max-width:620px;margin:0 auto 22px;font-size:14px;line-height:1.7;color:#a2969a;text-align:center;text-wrap:pretty}
+.about a{color:inherit;text-underline-offset:3px}
+#hero .lead{text-wrap:balance}
