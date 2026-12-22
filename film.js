@@ -14,7 +14,7 @@
     const at = v.currentTime || 0;
     cut = next;
     v.poster = `video/film-${cut}.jpg`;
-    v.src = `video/film-${cut}.mp4`;
+    v.src = `video/film-${cut}.mp4?v=2`;
     if (at) v.addEventListener('loadedmetadata', () => { v.currentTime = at; }, {once: true});
     if (visible) play();
   };
