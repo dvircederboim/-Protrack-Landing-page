@@ -5,19 +5,113 @@
 <meta name="referrer" content="no-referrer">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; media-src 'self'; connect-src 'self' https://api.github.com https://docs.google.com; base-uri 'none'; object-src 'none'; form-action 'none'; frame-src 'none'; upgrade-insecure-requests">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>ProTrack | מערכת לניהול מתאמנים למאמני כושר אונליין</title>
-<meta name="description" content="פחות זמן על ניהול, יותר זמן לאימון ולליווי האישי. מערכת בעברית למאמני כושר אונליין ואפליקציה אישית לכל מתאמן. חודש ראשון חינם.">
+
+<title>מערכת למאמני כושר אונליין | ProTrack — ניהול מתאמנים במקום אחד</title>
+<meta name="description" content="ProTrack היא מערכת למאמני כושר אונליין בעברית: תוכניות אימון, תפריטים, מעקב התקדמות וצ'אט עם המתאמנים במקום אחד. חודש ראשון חינם — התחילו עכשיו.">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://protrackil.co.il/">
+<link rel="alternate" hreflang="he-IL" href="https://protrackil.co.il/">
+<link rel="alternate" hreflang="x-default" href="https://protrackil.co.il/">
+
+<!-- Open Graph -->
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="ProTrack">
 <meta property="og:locale" content="he_IL">
 <meta property="og:url" content="https://protrackil.co.il/">
-<meta property="og:title" content="ProTrack | מערכת לניהול מתאמנים למאמני כושר אונליין">
-<meta property="og:description" content="פחות זמן על ניהול, יותר זמן לאימון ולליווי האישי. מערכת בעברית למאמני כושר אונליין ואפליקציה אישית לכל מתאמן. חודש ראשון חינם.">
+<meta property="og:title" content="מערכת למאמני כושר אונליין | ProTrack">
+<meta property="og:description" content="כל המתאמנים שלך במקום אחד: תוכניות אימון, תפריטים, מעקב התקדמות וצ'אט. מערכת בעברית למאמני כושר אונליין. חודש ראשון חינם.">
 <meta property="og:image" content="https://protrackil.co.il/img/og.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="מסך הסקירה של המאמן ומסך התזונה של המתאמן ב־ProTrack">
+
+<!-- Twitter / X -->
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="מערכת למאמני כושר אונליין | ProTrack">
+<meta name="twitter:description" content="כל המתאמנים שלך במקום אחד: תוכניות אימון, תפריטים, מעקב התקדמות וצ'אט. חודש ראשון חינם.">
+<meta name="twitter:image" content="https://protrackil.co.il/img/og.jpg">
+<meta name="twitter:image:alt" content="מסך הסקירה של המאמן ב־ProTrack — מערכת למאמני כושר">
+
+<!-- Schema.org: SoftwareApplication + Organization + FAQPage -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://protrackil.co.il/#organization",
+      "name": "ProTrack",
+      "url": "https://protrackil.co.il/",
+      "logo": "https://protrackil.co.il/icons/icon-p-192.png",
+      "description": "מערכת בעברית למאמני כושר אונליין לניהול מתאמנים, תוכניות אימון ותפריטים."
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://protrackil.co.il/#website",
+      "url": "https://protrackil.co.il/",
+      "name": "ProTrack",
+      "inLanguage": "he-IL",
+      "publisher": { "@id": "https://protrackil.co.il/#organization" }
+    },
+    {
+      "@type": "SoftwareApplication",
+      "name": "ProTrack — מערכת למאמני כושר",
+      "applicationCategory": "BusinessApplication",
+      "operatingSystem": "Web, Android, iOS",
+      "inLanguage": "he-IL",
+      "url": "https://protrackil.co.il/",
+      "description": "מערכת למאמני כושר אונליין בעברית: ניהול מתאמנים, תוכניות אימון, תפריטים ומעקב תזונה, מעקב התקדמות, צ'אט עם המתאמנים ועוזר AI אישי למאמן.",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "ILS",
+        "description": "חודש ראשון חינם, לאחר מכן בתשלום"
+      },
+      "publisher": { "@id": "https://protrackil.co.il/#organization" }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "כמה עולה להשתמש ב־ProTrack?",
+          "acceptedAnswer": { "@type": "Answer", "text": "החודש הראשון בחינם. לאחר מכן המשך השימוש במערכת כרוך בתשלום." }
+        },
+        {
+          "@type": "Question",
+          "name": "מה המתאמן רואה באפליקציה?",
+          "acceptedAnswer": { "@type": "Answer", "text": "את תוכנית האימונים והתפריט ששויכו לו, את נתוני ההתקדמות האישיים ואת הצ'אט עם המאמן." }
+        },
+        {
+          "@type": "Question",
+          "name": "צריך להוריד אפליקציה מהחנות?",
+          "acceptedAnswer": { "@type": "Answer", "text": "לא. המתאמן פותח קישור בטלפון ומוסיף את ProTrack למסך הבית." }
+        },
+        {
+          "@type": "Question",
+          "name": "זה עובד גם באייפון וגם באנדרואיד?",
+          "acceptedAnswer": { "@type": "Answer", "text": "כן. ProTrack עובד מהדפדפן בכל טלפון, ואפשר להוסיף אותו למסך הבית." }
+        },
+        {
+          "@type": "Question",
+          "name": "איך המתאמן מקבל פרטי כניסה?",
+          "acceptedAnswer": { "@type": "Answer", "text": "המאמן יוצר לכל מתאמן שם משתמש וסיסמה ושולח לו אותם יחד עם הקישור." }
+        },
+        {
+          "@type": "Question",
+          "name": "אפשר לצרף סרטון הדרכה לכל תרגיל?",
+          "acceptedAnswer": { "@type": "Answer", "text": "כן. לכל תרגיל בתוכנית אפשר לצרף סרטון, והוא מחכה למתאמן במסך האימון." }
+        },
+        {
+          "@type": "Question",
+          "name": "אילו נתונים אפשר לתעד ביומן התזונה?",
+          "acceptedAnswer": { "@type": "Answer", "text": "אפשר לתעד ארוחות ולעקוב אחרי קלוריות וחלבון במהלך היום." }
+        }
+      ]
+    }
+  ]
+}
+</script>
 <meta name="theme-color" content="#0a0304">
 <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-p-192.png">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon-p.png">
@@ -42,11 +136,10 @@
 
 <main id="main" tabindex="-1">
 <section class="sec w" id="hero" style="padding-top:36px">
-  <span class="label" data-r>מערכת למאמני כושר אונליין</span>
-  <h1 class="split">כל המתאמנים שלך.<br>במקום אחד.</h1>
-  <p class="lead" data-r>פחות זמן על ניהול. יותר זמן לאימון ולליווי האישי.</p>
+  <h1 class="split"><span class="label" data-r>מערכת למאמני כושר אונליין</span><br>כל המתאמנים שלך.<br>במקום אחד.</h1>
+  <p class="lead" data-r>פחות זמן על ניהול. יותר זמן לאימון ולליווי האישי. <span dir="ltr">ProTrack</span> היא מערכת ניהול מתאמנים בעברית למאמני כושר אונליין: <a href="tochniyot-imun/">תוכניות אימון למתאמנים אונליין</a>, תפריטים, מעקב התקדמות וצ׳אט במקום אחד — ורואים מיד מי מתרחק, לפני שהוא נעלם. עוד על <a href="maarechet-lemaamanei-kosher/">המערכת למאמני כושר</a> ועל <a href="shimur-mitamanim/">שימור מתאמנים בלי לנחש מי מתרחק</a>.</p>
   <div class="btns" data-r><a class="cta" href="#lead" data-lead-open>חודש ראשון חינם ←</a><a class="ghost" href="#tour">לצפייה במערכת ↓</a></div>
-  <div class="dev" id="dev"><div class="lap"><img src="img/overview.webp?v=20261219" width="1360" height="850" alt="מסך הסקירה של המאמן"></div><div class="ph"><img src="img/menu.webp?v=20261219" width="390" height="820" alt="מסך התפריט במתאמן"></div></div>
+  <div class="dev" id="dev"><div class="lap"><img src="img/overview.webp?v=20261219" width="1360" height="850" alt="מסך הסקירה של המאמן במערכת ProTrack לניהול מתאמנים"></div><div class="ph"><img src="img/menu.webp?v=20261219" width="390" height="820" alt="מסך התפריט ויומן התזונה של המתאמן באפליקציה"></div></div>
 </section>
 
 <!-- The film. No h1-h3, p or small in here: visual.js numbers those elements, and a new one would shift saved text edits. -->
@@ -63,7 +156,7 @@
 </section>
 
 <section class="sec w" id="features">
-  <h2 class="split">מה יש במערכת?</h2>
+  <h2 class="split">מה יש במערכת למאמני כושר?</h2>
   <div class="tabs" role="tablist" data-r>
     <button type="button" role="tab" aria-selected="true" aria-controls="feat" data-t="co">מאמן</button>
     <button type="button" role="tab" aria-selected="false" aria-controls="feat" data-t="tr">מתאמן</button>
@@ -72,7 +165,7 @@
 </section>
 
 <section class="sec w" id="coach">
-  <span class="label" data-r>למה זה טוב לך כמאמן?</span>
+  <span class="label" data-r>למה מאמני כושר אונליין עוברים ל־ProTrack?</span>
   <h2 class="split">לשיחת המעקב מגיעים עם נתונים.</h2>
   <div class="grid" id="why" style="margin-top:26px"></div>
 </section>
@@ -94,15 +187,15 @@
 </section>
 
 <section class="sec w" id="dashboard">
-  <span class="label" data-r>יום עבודה עם ProTrack</span>
+  <span class="label" data-r>יום עבודה עם מערכת ניהול המתאמנים</span>
   <h2 class="split">העסק שלכם מול העיניים.</h2>
   <p class="lead" data-r>הדשבורד מרכז את תמונת המצב של העסק, מהכנסות ועד משימות להיום.</p>
-  <div class="shot" data-r><img src="img/overview.webp?v=20261219" width="1360" height="850" alt="דשבורד המאמן" loading="lazy"></div>
+  <div class="shot" data-r><img src="img/overview.webp?v=20261219" width="1360" height="850" alt="דשבורד המאמן במערכת למאמני כושר ProTrack" loading="lazy"></div>
   <div class="steps" id="day"></div>
 </section>
 
 <section class="sec w" id="assistant">
-  <span class="label" data-r>עוזר AI אישי למאמנים</span>
+  <span class="label" data-r>עוזר AI אישי למאמני כושר</span>
   <h2 class="big split">קל יותר לדעת מי צריך אתכם היום.</h2>
   <p class="lead" data-r>גם ביום עמוס, תדעו למי לפנות קודם ולמה. העוזר ירכז את מה שהשתנה מאז הבדיקה האחרונה ויציע פעולה אישית לכל מתאמן.</p>
   <div class="agenda" data-r>
@@ -126,7 +219,7 @@
 </section>
 
 <section class="sec w" id="faq">
-  <h2 class="split">שאלות נפוצות</h2>
+  <h2 class="split">שאלות נפוצות על ProTrack למאמנים</h2>
   <div class="faq">
     <details data-r><summary>כמה עולה להשתמש ב־ProTrack?</summary><p>החודש הראשון בחינם. לאחר מכן המשך השימוש במערכת כרוך בתשלום.</p></details>
     <details data-r><summary>מה המתאמן רואה באפליקציה?</summary><p>את תוכנית האימונים והתפריט ששויכו לו, את נתוני ההתקדמות האישיים ואת הצ׳אט עם המאמן.</p></details>
@@ -150,6 +243,7 @@
 <footer>
   <a class="brand" href="#top"><img src="icons/logo-p.svg" alt="" width="28" height="28" style="border-radius:0"><span dir="ltr" class="wordmark">Pro<span style="color:#E11D2E">Track</span></span></a>
   <div class="fl"><a href="#tour">הדגמה</a><a href="#assistant">עוזר AI אישי</a><a href="#faq">שאלות נפוצות</a></div>
+  <div class="fl"><a href="maarechet-lemaamanei-kosher/">מערכת למאמני כושר</a><a href="tochniyot-imun/">תוכניות אימון אונליין</a><a href="shimur-mitamanim/">שימור מתאמנים</a></div>
   <div class="fl s"><a href="info.html#access">הצהרת נגישות</a><a href="info.html#privacy">מדיניות פרטיות</a><a href="info.html#terms">תנאי שימוש</a><a href="info.html#contact">יצירת קשר ודיווח</a></div>
 </footer>
 
