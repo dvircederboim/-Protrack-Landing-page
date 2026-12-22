@@ -1,0 +1,28 @@
+/* The film screen: opens from a card to the whole window, holds there, then the page goes on. */
+html{scroll-snap-type:y proximity}
+#film{position:relative;height:165vh;height:165svh;scroll-snap-align:start;scroll-margin-top:0;background:linear-gradient(transparent,#04060c 40vh);--o:0}
+.film-pin{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
+.film-box{position:absolute;inset:0;background:#04060c;overflow:hidden;clip-path:inset(calc((1 - var(--o))*9%) calc((1 - var(--o))*7%) round calc((1 - var(--o))*36px));will-change:clip-path}
+.film-box video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;transform:scale(calc(.86 + .14*var(--o)))}
+.film-hit{position:absolute;inset:0;width:100%;height:100%;padding:0;border:0;background:none;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.film-hit:focus-visible{outline-offset:-6px}
+.film-sound{position:absolute;bottom:calc(26px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);display:inline-flex;align-items:center;gap:10px;min-height:52px;padding:0 24px;border:0;border-radius:99px;background:#fff;color:#140608;font:700 16px/1 Heebo,Arial,sans-serif;white-space:nowrap;cursor:pointer;box-shadow:0 12px 40px #000a;transition:opacity .25s,transform .12s ease-out}
+.film-sound:active{transform:translateX(-50%) scale(.97)}
+.film-sound svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.film-sound .on{display:none}
+/* once the sound is on, the button shrinks to a small corner icon and leaves the picture clear */
+.film-box.loud .film-sound{left:auto;right:18px;transform:none;min-height:46px;width:46px;padding:0;justify-content:center;background:#ffffff24;color:#fff;box-shadow:none}
+.film-box.loud .film-sound span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.film-box.loud .film-sound .on{display:inline}.film-box.loud .film-sound .off{display:none}
+.film-play{position:absolute;left:50%;top:50%;width:88px;height:88px;margin:-44px;border-radius:50%;display:grid;place-items:center;background:#e11d2ee6;pointer-events:none;opacity:0;transform:scale(.85);transition:opacity .2s,transform .2s ease-out}
+.film-play svg{width:40px;height:40px;fill:#fff}
+.film-box.paused .film-play{opacity:1;transform:none}
+.film-bar{position:absolute;left:0;right:0;bottom:0;height:4px;background:#ffffff1f;direction:ltr}
+.film-bar i{display:block;height:100%;background:var(--red);transform:scaleX(var(--t,0));transform-origin:0 50%}
+/* only the film is on screen while it is open */
+header{transition:opacity .3s,visibility .3s}
+.film-open header{opacity:0;visibility:hidden}
+/* wide windows: the captions sit low in the middle, so the button goes to the corner */
+@media (min-aspect-ratio:1/1){.film-sound,.film-box.loud .film-sound{left:calc(26px + env(safe-area-inset-left));right:auto;bottom:26px;transform:none}.film-sound:active{transform:scale(.97)}}
+@media (min-aspect-ratio:1/1) and (max-height:520px){.film-sound,.film-box.loud .film-sound{bottom:auto;top:16px;min-height:44px}}
+@media (prefers-reduced-motion:reduce){html{scroll-snap-type:none}#film{height:100vh;height:100svh}.film-box{clip-path:none}.film-box video{transform:none}.film-sound,.film-play,header{transition:none}}
