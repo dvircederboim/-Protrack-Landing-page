@@ -1,11 +1,11 @@
-/* The film screen: opens with the scroll, plays by itself with sound, stops when you leave. Where the browser refuses sound before a tap it starts silent, and the first tap or key turns the sound on. */
+/* The film screen: plays by itself with sound, stops when you leave. Where the browser refuses sound before a tap it starts silent, and the first tap or key turns the sound on. */
 (() => {
   'use strict';
   const film = document.getElementById('film'), v = document.getElementById('filmVideo');
   if (!film || !v) return;
   const box = film.querySelector('.film-box'), hit = document.getElementById('filmHit'), sound = document.getElementById('filmSound'), bar = document.getElementById('filmBar');
   const label = sound.querySelector('span'), calm = matchMedia('(prefers-reduced-motion:reduce)'), tall = matchMedia('(max-aspect-ratio:1/1)');
-  let cut = '', stopped = calm.matches, visible = false, raf = 0, quiet = false; // quiet: the visitor chose silence
+  let cut = '', stopped = calm.matches, visible = false, quiet = false; // quiet: the visitor chose silence
 
   // phones held upright get the tall cut of the same film, everything else gets the wide one
   const pick = () => {
@@ -13,8 +13,8 @@
     if (next === cut) return;
     const at = v.currentTime || 0;
     cut = next;
-    v.poster = `video/film-${cut}.jpg`;
-    v.src = `video/film-${cut}.mp4?v=2`;
+    v.poster = `video/film-${cut}.jpg?v=3`;
+    v.src = `video/film-${cut}.mp4?v=3`;
     if (at) v.addEventListener('loadedmetadata', () => { v.currentTime = at; }, {once: true});
     if (visible) play();
   };
@@ -51,7 +51,7 @@
     removeEventListener('click', first, true); removeEventListener('keydown', first, true);
     if (e.target.closest?.('#film')) return;
     if (!visible) { v.muted = false; v.play().catch(() => {}); v.pause(); } // Safari remembers the permission per video
-    else if (v.muted && !quiet && !e.target.closest?.('[data-lead-open],dialog,#ed,#edOpen')) loud();
+    else if (v.muted && !quiet && !e.target.closest?.('[data-lead-open],dialog')) loud();
   };
   addEventListener('click', first, true); addEventListener('keydown', first, true);
   v.addEventListener('ended', paint);
@@ -61,14 +61,5 @@
   new IntersectionObserver((es, io) => { if (es.some(e => e.isIntersecting)) { io.disconnect(); pick(); tall.addEventListener('change', pick); v.preload = 'auto'; } }, {rootMargin: '60% 0px'}).observe(film);
   new IntersectionObserver(es => { visible = es[es.length - 1].intersectionRatio >= .55; if (visible) play(); else v.pause(); }, {threshold: [0, .55, .9]}).observe(box);
 
-  const tick = () => {
-    raf = 0;
-    const r = film.getBoundingClientRect(), vh = innerHeight, x = Math.max(0, Math.min(1, 1 - r.top / (vh * .8)));
-    film.style.setProperty('--o', (x * x * (3 - 2 * x)).toFixed(4));
-    document.documentElement.classList.toggle('film-open', r.top < vh * .12 && r.bottom > vh * .6);
-  };
-  const on = () => { if (!raf) raf = requestAnimationFrame(tick); };
-  addEventListener('scroll', on, {passive: true});
-  addEventListener('resize', on);
-  tick(); paint();
+  paint();
 })();
