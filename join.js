@@ -15,7 +15,16 @@
     const c = code(form.elements.name.value);
     go.href = base + (c ? '?' + c : '');
   }, true);
-  // lead.js writes the button's label with an arrow; the page has none
-  const send = form.querySelector('.lead-send'), plain = () => { const t = send.textContent.replace(' ←', ''); if (t !== send.textContent) send.textContent = t; };
-  new MutationObserver(plain).observe(send, {childList: true, characterData: true, subtree: true}); plain();
+  // the button says what happens next; lead.js puts its own label back each time the form opens
+  const send = form.querySelector('.lead-send'), LABEL = 'להתקנת המערכת';
+  const name = () => { if (/^שליחת/.test(send.textContent)) send.textContent = LABEL; };
+  new MutationObserver(name).observe(send, {childList: true, characterData: true, subtree: true}); name();
+  // once the details are in, straight to the install page; the thank-you screen stays behind it with the same link.
+  // Inside a frame (the sketch) the page cannot leave, so only the thank-you screen shows.
+  const d = document.getElementById('lead'); let was = false;
+  new MutationObserver(() => {
+    const now = d.classList.contains('sent');
+    if (now && !was && window.top === window) location.assign(go.href);
+    was = now;
+  }).observe(d, {attributes: true, attributeFilter: ['class']});
 })();
