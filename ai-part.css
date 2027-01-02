@@ -7,14 +7,14 @@
 #ai .ai-tx p{margin-top:10px;font-size:16px;color:var(--t2);text-wrap:pretty}
 
 /* the assistant's card, as it is in the system: red-charcoal glass, a bright rim, hairline rows, round buttons, thin figures */
-#ai .ai-card{position:relative;border-radius:28px;padding:18px 16px 16px;background:linear-gradient(170deg,#fffaf9b8,#fffaf9c2);-webkit-backdrop-filter:blur(var(--bl,4px)) saturate(130%);backdrop-filter:blur(var(--bl,4px)) saturate(130%);box-shadow:0 40px 70px -40px #7a2a38a6,0 2px 6px -2px #7a2a3826;color:var(--t1)}
+#ai .ai-card{position:relative;border-radius:28px;padding:18px 16px 16px;background:linear-gradient(170deg,#fff8f8d1,#fff8f8d6);box-shadow:0 40px 70px -40px #7a2a38a6,0 2px 6px -2px #7a2a3826;color:var(--t1)}
 #ai .ai-card::before{content:"";position:absolute;inset:0;border-radius:inherit;padding:1px;pointer-events:none;background:linear-gradient(158deg,#fff,#ffffff73 30%,#ffffff40 60%,#ffffffd9);-webkit-mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0)}
 /* the glass ring stands behind the card, which blurs the part it covers */
 #ai .ai-stage{position:relative}
 #ai .ai-glass{position:absolute;z-index:-1;left:50%;top:186px;width:min(108vw,470px);translate:-50% -50%;pointer-events:none}
 #ai .ai-glass img{display:block;width:100%;height:auto;opacity:.42}
 @supports (animation-timeline:view()){@media (prefers-reduced-motion:no-preference){#ai .ai-glass img{animation:ai-drift linear both;animation-timeline:view()}@keyframes ai-drift{from{transform:translateY(18px) rotate(-9deg)}to{transform:translateY(-18px) rotate(9deg)}}}}
-@media (prefers-reduced-transparency:reduce){#ai .ai-card{background:#fffaf9;-webkit-backdrop-filter:none;backdrop-filter:none}}
+@media (prefers-reduced-transparency:reduce){#ai .ai-card{background:#fffaf9}}
 #ai .ai-ch{display:flex;align-items:center;gap:10px;min-height:28px}
 #ai .ai-ch h3{font-size:17px;font-weight:500}#ai .ai-ch .ai-d{margin-inline-start:auto;font-size:14px;color:var(--t2)}
 #ai .ai-ct{min-width:28px;height:24px;padding:0 9px;border-radius:99px;display:grid;place-items:center;font-size:13px;font-weight:500;background:#a50f1b;color:#fff}
