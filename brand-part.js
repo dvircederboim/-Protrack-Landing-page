@@ -2,7 +2,7 @@
 (() => {
   const root = document.getElementById('brand'); if (!root) return;
   const $ = (s) => root.querySelector(s), scr = $('.br-s'), app = $('.ap'), any = $('#br-any'), file = $('#br-file'), name = $('#br-name'), st = $('#br-st'), hex = $('#br-hex');
-  const btns = [...root.querySelectorAll('button[data-c]')], calm = matchMedia('(prefers-reduced-motion: reduce)'), NOTE = st.textContent;
+  const btns = [...root.querySelectorAll('button[data-c]')], calm = matchMedia('(prefers-reduced-motion: reduce)'), NOTE = '';
   let cur = '#E11D2E', timer = 0, old = null, anim = null;
   const lum = (h) => { const c = [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16) / 255).map((v) => (v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4)); return 0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2]; };
   const clear = () => { anim?.cancel(); anim = null; old?.remove(); old = null; };
